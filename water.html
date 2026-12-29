@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>731A Grand Ave (ADU) — Water Utility Statement</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --surface-muted: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-subtle: #64748b;
+    --accent: #0f766e;
+    --accent-dark: #115e59;
+    --accent-soft: #f0fdfa;
+    --accent-border: #99f6e4;
+    --info-bg: #eff6ff;
+    --info-border: #bfdbfe;
+    --info-text: #1e40af;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+      "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 28px 20px 56px;
+  }
+
+  /* Header */
+  .header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .header h1 {
+    margin: 0 0 6px;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 0 0 14px;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .badge strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    background: var(--surface-muted);
+    border-color: #94a3b8;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+
+  .btn-lang {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .btn-lang:hover {
+    background: #ccfbf1;
+    border-color: var(--accent-dark);
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .kpi.highlight {
+    background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+    border-color: var(--accent-border);
+  }
+
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-subtle);
+    margin-bottom: 6px;
+  }
+
+  .kpi.highlight .kpi-label { color: var(--accent); }
+
+  .kpi-value {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    line-height: 1.15;
+  }
+
+  .kpi.highlight .kpi-value { color: var(--accent-dark); }
+
+  .kpi-meta {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-subtle);
+  }
+
+  /* Terms strip */
+  .terms {
+    margin-top: 14px;
+    background: var(--info-bg);
+    border: 1px solid var(--info-border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #1e3a8a;
+  }
+
+  .terms strong { color: #172554; }
+
+  /* Card & Table */
+  .card {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .card-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .card-header span {
+    font-size: 12.5px;
+    color: var(--text-subtle);
+  }
+
+  .table-wrap { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  thead th {
+    background: var(--surface-muted);
+    color: var(--text-subtle);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  thead th.right, tbody td.right, tfoot td.right {
+    text-align: right;
+  }
+
+  tbody td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  tfoot td {
+    background: #f1f5f9;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 14px;
+    border-top: 2px solid var(--border-strong);
+  }
+
+  .col-adu { color: var(--accent-dark); font-weight: 700; }
+  .col-main { color: var(--text-muted); }
+
+  .bill-title { font-weight: 600; color: var(--text); }
+  .bill-sub { font-size: 12px; color: var(--text-subtle); margin-top: 2px; }
+
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-dark);
+    white-space: nowrap;
+  }
+
+  .pill-final {
+    background: #fef3c7;
+    border-color: #fde68a;
+    color: #92400e;
+    margin-left: 6px;
+  }
+
+  /* Notes */
+  .list-body { padding: 14px 20px 18px; }
+
+  .note-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .note-list li {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    color: var(--text-muted);
+  }
+
+  .note-list strong { color: var(--text); }
+
+  .footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-subtle);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 999;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 760px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+    .header { padding: 18px; }
+    .header h1 { font-size: 20px; }
+    .actions { margin-left: 0; }
+  }
+
+  /* Print */
+  @media print {
+    @page { margin: 12mm; }
+    body { background: #fff; }
+    .container { max-width: none; padding: 0; }
+    .actions, .toast { display: none !important; }
+    .header, .kpi, .terms, .card { box-shadow: none !important; break-inside: avoid; }
+    .card { margin-top: 12px; }
+    .table-wrap { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Header -->
+  <header class="header">
+    <div>
+      <h1 id="pageTitle"></h1>
+      <p class="subtitle" id="pageSubtitle"></p>
+      <div class="badges" id="headerBadges"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btnCopy" type="button"></button>
+      <button class="btn btn-primary" id="btnPrint" type="button"></button>
+      <button class="btn btn-lang" id="btnLang" type="button" aria-label="Switch language">中文</button>
+    </div>
+  </header>
+
+  <!-- KPI Summary -->
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <!-- Allocation Terms -->
+  <section class="terms" id="termsBox"></section>
+
+  <!-- Itemized Water Bills -->
+  <section class="card">
+    <div class="card-header">
+      <h2 id="tableTitle"></h2>
+      <span id="tableHint"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+        <tfoot id="tableFoot"></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- Notes -->
+  <section class="card">
+    <div class="card-header">
+      <h2 id="notesTitle"></h2>
+      <span id="notesHint"></span>
+    </div>
+    <div class="list-body">
+      <ul class="note-list" id="notesList"></ul>
+    </div>
+  </section>
+
+  <footer class="footer" id="footerText"></footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const state = {
+    lang: urlParams.get('lang') === 'zh' ? 'zh' : 'en',
+  };
+
+  function fmt(cents) {
+    return '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  const STATEMENTS = [
+    {
+      title: { en: 'Statement 1 — Oct 2026 Bill', zh: '第1期 — 2026年10月账单' },
+      billDate: { en: 'Billed 10/05/2026 · Paid 10/21/2026', zh: '10/05/2026 出账 · 10/21/2026 扣款' },
+      period: { en: '~09/02/2026 – 10/01/2026', zh: '~09/02/2026 – 10/01/2026' },
+      isFinal: false,
+      total: 4898,
+      adu: 2449,
+      main: 2449,
+    },
+    {
+      title: { en: 'Statement 2 — Nov 2026 Bill', zh: '第2期 — 2026年11月账单' },
+      billDate: { en: 'Billed 11/02/2026 · Paid 11/18/2026', zh: '11/02/2026 出账 · 11/18/2026 扣款' },
+      period: { en: '~10/02/2026 – 11/01/2026', zh: '~10/02/2026 – 11/01/2026' },
+      isFinal: false,
+      total: 5774,
+      adu: 2887,
+      main: 2887,
+    },
+    {
+      title: { en: 'Statement 3 — Dec 2026 Bill', zh: '第3期 — 2026年12月账单' },
+      billDate: { en: 'Billed 12/01/2026 · Paid 12/21/2026', zh: '12/01/2026 出账 · 12/21/2026 扣款' },
+      period: { en: '~11/01/2026 – 11/30/2026', zh: '~11/01/2026 – 11/30/2026' },
+      isFinal: true,
+      total: 5017,
+      adu: 2509,
+      main: 2508,
+    },
+  ];
+
+  const TOTALS = { total: 15689, adu: 7845, main: 7844 };
+
+  const I18N = {
+    en: {
+      htmlLang: 'en',
+      docTitle: '731A Grand Ave (ADU) — Water Utility Statement',
+      pageTitle: '💧 731A Grand Ave (ADU) — Water Utility Statement',
+      pageSubtitle: 'California Water Service (Cal Water) · Shared Master Meter at 731 Grand Ave, South San Francisco, CA 94080 · Acct ****4464',
+      badges: [
+        'Lease Start: <strong>Sep 5, 2026</strong>',
+        'Period Covered: <strong>Sep – Nov 2026</strong>',
+        'Statement Date: <strong>Dec 29, 2026</strong>',
+      ],
+      btnCopy: 'Copy Summary',
+      btnPrint: 'Print / Save PDF',
+      btnLang: '中文',
+      copied: 'Water bill summary copied to clipboard',
+      kpis: [
+        { cls: 'highlight', label: 'ADU Share Due (50%)', val: fmt(TOTALS.adu), meta: '731A Grand Ave · 3 statements' },
+        { cls: '', label: 'Total Cal Water Bills', val: fmt(TOTALS.total), meta: 'Actual provider charges, no markup' },
+        { cls: '', label: 'Coverage Period', val: 'Sep – Nov', meta: 'Final bill through Nov 30, 2026' },
+      ],
+      terms: '<strong>Allocation Terms (731A Lease, Section 7):</strong> The property is served by a shared master water meter covering both 731 Grand Ave (Main House) and 731A Grand Ave (ADU). ADU reimburses <strong>50% of actual Cal Water charges</strong> with no markup or administrative fee.',
+      tableTitle: 'Statement Breakdown',
+      tableHint: 'Rounding reconciled to the cent ($78.45 + $78.44 = $156.89)',
+      cols: ['Statement / Billing Date', 'Service Period', 'Actual Cal Water Bill', 'Split', 'ADU Share (50%)', 'Main House (50%)'],
+      splitBadge: '50% / 50%',
+      finalBadge: 'Final Bill',
+      footLabel: 'Total (3 Statements)',
+      notesTitle: 'Notes',
+      notesHint: 'Important details',
+      notes: [
+        '<strong>Pre-Lease Period Excluded:</strong> The earlier Cal Water bill covering 08/14/2026 – 09/01/2026 (billed 09/02/2026, $19.81) was prior to the 09/05/2026 lease start date and is <strong>not charged</strong> to 731A ($0.00).',
+        '<strong>Account Closed Nov 30, 2026:</strong> Cal Water account ****4464 closed on 11/30/2026, so the 12/01/2026 statement ($50.17) is the final bill under this account. Water service from 12/01/2026 onward will be billed separately.',
+        '<strong>Documentation:</strong> Copies of the original Cal Water statements and payment confirmations are available upon request.',
+      ],
+      footer: 'Prepared: Dec 29, 2026 · 731A Grand Ave Water Reimbursement Statement · Provider: California Water Service (Acct ****4464)',
+      copyLines: () => [
+        '731A Grand Ave (ADU) — Water Utility Statement (Sep–Nov 2026)',
+        'Provider: Cal Water (Acct ****4464) · 50/50 shared master meter per Lease §7',
+        '• Oct 2026 Bill (10/05, ~09/02–10/01): $48.98 → ADU 50%: $24.49',
+        '• Nov 2026 Bill (11/02, ~10/02–11/01): $57.74 → ADU 50%: $28.87',
+        '• Dec 2026 Final Bill (12/01, ~11/01–11/30): $50.17 → ADU 50%: $25.09',
+        'Total Cal Water Billed: $156.89',
+        'Total ADU Share Due (50%): $78.45',
+        '(Pre-lease bill 08/14–09/01 excluded; account closed 11/30/2026.)',
+      ].join('\n'),
+    },
+    zh: {
+      htmlLang: 'zh-CN',
+      docTitle: '731A Grand Ave（ADU）水费分摊账单',
+      pageTitle: '💧 731A Grand Ave（ADU）水费分摊账单',
+      pageSubtitle: 'California Water Service (Cal Water) · 731 Grand Ave 共用总水表（South San Francisco, CA 94080）· 账号 ****4464',
+      badges: [
+        '租约起租日：<strong>2026-09-05</strong>',
+        '计费区间：<strong>2026年9月 – 11月</strong>',
+        '出单日期：<strong>2026-12-29</strong>',
+      ],
+      btnCopy: '复制汇总文本',
+      btnPrint: '打印 / 导出 PDF',
+      btnLang: 'English',
+      copied: '水费汇总文本已复制到剪贴板',
+      kpis: [
+        { cls: 'highlight', label: 'ADU 应付水费（50%）', val: fmt(TOTALS.adu), meta: '731A Grand Ave · 共 3 期账单' },
+        { cls: '', label: 'Cal Water 账单总额', val: fmt(TOTALS.total), meta: '按水厂实际账单计收，无加价' },
+        { cls: '', label: '账单覆盖期间', val: '9月 – 11月', meta: '最终账单截止 2026-11-30' },
+      ],
+      terms: '<strong>分摊依据（731A 租约第 7 条）：</strong>房屋与主屋（731 Grand Ave）共用一个 Cal Water 总水表，ADU（731A Grand Ave）按实际水费账单承担 <strong>50%</strong>，不加收任何手续费或管理费。',
+      tableTitle: '逐期水费明细',
+      tableHint: '已按分平账（$78.45 + $78.44 = $156.89）',
+      cols: ['账单 / 出账日期', '用水周期', 'Cal Water 实际账单', '分摊比例', 'ADU 应付 (50%)', '主屋 (50%)'],
+      splitBadge: '50% / 50%',
+      finalBadge: '最终账单',
+      footLabel: '合计（3 期）',
+      notesTitle: '备注说明',
+      notesHint: '供核对参考',
+      notes: [
+        '<strong>起租前账单不计入：</strong>08/14/2026 – 09/01/2026 期间水费（09/02/2026 出账，$19.81）发生在 09/05/2026 租约起租之前，<strong>未向 731A 收取</strong>（$0.00）。',
+        '<strong>原账户已于 11/30 关户：</strong>Cal Water 账号 ****4464 已于 2026-11-30 停止服务，12/01/2026 账单（$50.17）为该账户最后一期。2026-12-01 起的水费将另行结算。',
+        '<strong>账单凭证：</strong>如需查看 Cal Water 原始账单或扣款记录，可随时索取。',
+      ],
+      footer: '出单日期：2026-12-29 · 731A Grand Ave 水费分摊账单 · 服务商：California Water Service（账号 ****4464）',
+      copyLines: () => [
+        '731A Grand Ave（ADU）水费分摊账单（2026年9月–11月）',
+        '服务商：Cal Water（账号 ****4464）· 按租约第7条与主屋五五开',
+        '• 10月账单（10/05 出账，~09/02–10/01）：$48.98 → ADU 50%：$24.49',
+        '• 11月账单（11/02 出账，~10/02–11/01）：$57.74 → ADU 50%：$28.87',
+        '• 12月最终账单（12/01 出账，~11/01–11/30）：$50.17 → ADU 50%：$25.09',
+        '水费账单总额：$156.89',
+        'ADU 应付合计（50%）：$78.45',
+        '（已剔除 08/14–09/01 起租前账单；原账户已于 11/30/2026 关户。）',
+      ].join('\n'),
+    },
+  };
+
+  function render() {
+    const t = I18N[state.lang];
+    const l = state.lang;
+
+    document.documentElement.lang = t.htmlLang;
+    document.title = t.docTitle;
+
+    document.getElementById('pageTitle').textContent = t.pageTitle;
+    document.getElementById('pageSubtitle').textContent = t.pageSubtitle;
+    document.getElementById('headerBadges').innerHTML = t.badges.map(b => `<span class="badge">${b}</span>`).join('');
+    document.getElementById('btnCopy').textContent = t.btnCopy;
+    document.getElementById('btnPrint').textContent = t.btnPrint;
+    document.getElementById('btnLang').textContent = t.btnLang;
+
+    document.getElementById('kpiGrid').innerHTML = t.kpis.map(k => `
+      <div class="kpi ${k.cls}">
+        <div class="kpi-label">${k.label}</div>
+        <div class="kpi-value num">${k.val}</div>
+        <div class="kpi-meta">${k.meta}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('termsBox').innerHTML = t.terms;
+
+    document.getElementById('tableTitle').textContent = t.tableTitle;
+    document.getElementById('tableHint').textContent = t.tableHint;
+    document.getElementById('tableHead').innerHTML = `
+      <tr>
+        <th>${t.cols[0]}</th>
+        <th>${t.cols[1]}</th>
+        <th class="right">${t.cols[2]}</th>
+        <th>${t.cols[3]}</th>
+        <th class="right">${t.cols[4]}</th>
+        <th class="right">${t.cols[5]}</th>
+      </tr>
+    `;
+    document.getElementById('tableBody').innerHTML = STATEMENTS.map(s => `
+      <tr>
+        <td>
+          <div class="bill-title">${s.title[l]}${s.isFinal ? `<span class="pill pill-final">${t.finalBadge}</span>` : ''}</div>
+          <div class="bill-sub">${s.billDate[l]}</div>
+        </td>
+        <td style="color:var(--text-muted);font-size:13px;">${s.period[l]}</td>
+        <td class="right num" style="font-weight:600;">${fmt(s.total)}</td>
+        <td><span class="pill">${t.splitBadge}</span></td>
+        <td class="right num col-adu">${fmt(s.adu)}</td>
+        <td class="right num col-main">${fmt(s.main)}</td>
+      </tr>
+    `).join('');
+    document.getElementById('tableFoot').innerHTML = `
+      <tr>
+        <td colspan="2">${t.footLabel}</td>
+        <td class="right num">${fmt(TOTALS.total)}</td>
+        <td></td>
+        <td class="right num col-adu">${fmt(TOTALS.adu)}</td>
+        <td class="right num col-main">${fmt(TOTALS.main)}</td>
+      </tr>
+    `;
+
+    document.getElementById('notesTitle').textContent = t.notesTitle;
+    document.getElementById('notesHint').textContent = t.notesHint;
+    document.getElementById('notesList').innerHTML = t.notes.map(n => `<li>${n}</li>`).join('');
+    document.getElementById('footerText').textContent = t.footer;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  document.getElementById('btnLang').addEventListener('click', () => {
+    state.lang = state.lang === 'en' ? 'zh' : 'en';
+    render();
+  });
+
+  document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+  document.getElementById('btnCopy').addEventListener('click', async () => {
+    const text = I18N[state.lang].copyLines();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    showToast(I18N[state.lang].copied);
+  });
+
+  render();
+</script>
+</body>
+</html>
