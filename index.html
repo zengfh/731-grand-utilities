@@ -633,11 +633,25 @@
         en: 'Official PG&E Energy Statement PDFs (overpayments & other addresses excluded)',
         zh: '官网 PDF 实际账单（已剔除溢缴款及其他地址）',
       },
-      total: 40057,
-      sub: [15598, 24459, 0],
+      total: 62144,
+      sub: [26642, 35502, 0],
       items: [
         {
-          title: { en: 'PG&E Bill 1 (Stmt 10/21/2026)', zh: 'PG&E 第1期（账单日 10/21/2026）' },
+          title: { en: 'PG&E Bill 1 (Pre-09/22 Transfer)', zh: 'PG&E 第1期（09/22 前结转）' },
+          period: { en: '08/04/2026 – 09/21/2026 (49 days)', zh: '08/04/2026 – 09/21/2026（49天）' },
+          tag: { en: 'Shared 50/50', zh: '共摊 50/50' },
+          tagCls: 'pill-shared',
+          amount: 22087,
+          cents: [11044, 11043, 0],
+          source: { en: 'PG&E Transfer', zh: 'PG&E 结转' },
+          sourceCls: 'pill-pge',
+          detail: {
+            en: 'Memo: Legacy account balance transfer pre 09/22 outage.',
+            zh: 'Memo: Legacy account balance transfer pre 09/22 outage.',
+          },
+        },
+        {
+          title: { en: 'PG&E Bill 2 (Stmt 10/21/2026)', zh: 'PG&E 第2期（账单日 10/21/2026）' },
           period: { en: '09/22/2026 – 10/13/2026 (22 days)', zh: '09/22/2026 – 10/13/2026（22天）' },
           tag: { en: 'Shared 50/50', zh: '共摊 50/50' },
           tagCls: 'pill-shared',
@@ -651,7 +665,7 @@
           },
         },
         {
-          title: { en: 'PG&E Bill 2 (Stmt 11/19/2026)', zh: 'PG&E 第2期（账单日 11/19/2026）' },
+          title: { en: 'PG&E Bill 3 (Stmt 11/19/2026)', zh: 'PG&E 第3期（账单日 11/19/2026）' },
           period: { en: '10/14/2026 – 11/12/2026 (30 days)', zh: '10/14/2026 – 11/12/2026（30天）' },
           tag: { en: 'Shared 50/50', zh: '共摊 50/50' },
           tagCls: 'pill-shared',
@@ -665,7 +679,7 @@
           },
         },
         {
-          title: { en: 'PG&E Bill 3 — Final (Stmt 12/08/2026)', zh: 'PG&E 第3期 Final（账单日 12/08/2026）' },
+          title: { en: 'PG&E Bill 4 — Final (Stmt 12/08/2026)', zh: 'PG&E 第4期 Final（账单日 12/08/2026）' },
           period: { en: '11/13/2026 – 11/24/2026 (12 days, CLOSED)', zh: '11/13/2026 – 11/24/2026（12天，已关户）' },
           tag: { en: 'Post-move 100% Jenn', zh: '搬出后 100% Jenn' },
           tagCls: 'pill-post',
@@ -858,7 +872,7 @@
     },
   ];
 
-  const GRAND = { total: 108920, hank: 39123, jenn: 61952, adu: 7845 };
+  const GRAND = { total: 131007, hank: 50167, jenn: 72995, adu: 7845 };
 
   const I18N = {
     en: {
@@ -880,7 +894,7 @@
         { cls: 'jenn', label: 'Jenn Owes Hank', val: fmt(GRAND.jenn), meta: 'Shared period + post-11/13 main house bills' },
         { cls: 'adu', label: 'ADU Tenant Owes Hank', val: fmt(GRAND.adu), meta: '50% of Cal Water Bills 2–4 (shared meter)' },
         { cls: 'hank', label: "Hank's Share", val: fmt(GRAND.hank), meta: 'Through Nov 12, 2026 only' },
-        { cls: '', label: 'Total 731 Utility Bills', val: fmt(GRAND.total), meta: 'Reconciled: H + J + A = $1,089.20' },
+        { cls: '', label: 'Total 731 Utility Bills', val: fmt(GRAND.total), meta: 'Reconciled: H + J + A = $1,310.07' },
       ],
       rules: [
         '<strong>Electricity (PG&amp;E — no gas), Garbage (SSF Scavenger), Internet (Xfinity):</strong><br />Early Aug – Nov 12: Hank &amp; Jenn <strong>50% / 50%</strong> · From Nov 13 onward: <strong>Jenn 100%</strong>.',
@@ -908,15 +922,10 @@
         { title: 'Unrelated Items', amt: '$0.00', desc: 'Sonic Fiber service was canceled on 11/19 with $0.00 final balance; unrelated apartment fee mistakenly labeled Internet was excluded.' },
       ],
       notesTitle: 'Notes',
-      notesHint: '2 items to keep in mind',
+      notesHint: '1 item to keep in mind',
       notes: [
         {
-          title: '1. PG&E Early Aug – 09/21 Gap',
-          tag: 'FYI',
-          desc: 'Verified on PG&E account ****7896-1: 09/01 statement (Previous Residence, closed 08/24) ended at -$2,618.47 and 10/21 statement opened at the exact same -$2,618.47 with <strong>$0.00 billed in between</strong>. 731 Grand Ave started billing on <strong>09/22/2026</strong>. Please confirm if Aug–Sep 21 electricity was paid under another account.',
-        },
-        {
-          title: '2. Xfinity After Dec 13',
+          title: 'Xfinity After Dec 13',
           tag: 'Check Before Jan',
           desc: 'The latest billed &amp; paid cycle (~11/14–12/13, $51.49 paid 12/10) is already included above under Jenn. No newer charge has posted through 12/29 — please confirm cancellation or transfer before the January billing cycle.',
         },
@@ -926,7 +935,7 @@
         '731 Grand Ave Utility Bill Split (Aug–Dec 2026 · Hank moved out 11/13)',
         `Total Bills: ${fmt(GRAND.total)}`,
         `• Jenn owes Hank: ${fmt(GRAND.jenn)}`,
-        `  - PG&E Electricity: ${fmt(24459)} (Total ${fmt(40057)})`,
+        `  - PG&E Electricity: ${fmt(35502)} (Total ${fmt(62144)})`,
         `  - Cal Water: ${fmt(5665)} (Total ${fmt(17670)})`,
         `  - SSF Scavenger Garbage: ${fmt(13955)} (Total ${fmt(20597)})`,
         `  - Xfinity Internet: ${fmt(17873)} (Total ${fmt(30596)})`,
@@ -954,7 +963,7 @@
         { cls: 'jenn', label: 'Jenn 应付 Hank', val: fmt(GRAND.jenn), meta: '共摊期 + 11/13 后主屋全部账单' },
         { cls: 'adu', label: 'ADU 房客应付 Hank', val: fmt(GRAND.adu), meta: 'Cal Water 第2–4期总水表 50%' },
         { cls: 'hank', label: 'Hank 自付部分', val: fmt(GRAND.hank), meta: '仅承担入住至 11/12 期间份额' },
-        { cls: '', label: '731 账单总额', val: fmt(GRAND.total), meta: '校验：H + J + A = $1,089.20' },
+        { cls: '', label: '731 账单总额', val: fmt(GRAND.total), meta: '校验：H + J + A = $1,310.07' },
       ],
       rules: [
         '<strong>电费（PG&amp;E，无燃气）、垃圾（SSF Scavenger）、网费（Xfinity）：</strong><br />8月初 – 11/12：Hank 与 Jenn <strong>五五开（50% / 50%）</strong> · 11/13 起：全部归 <strong>Jenn（100%）</strong>。',
@@ -982,15 +991,10 @@
         { title: '其他无关记录', amt: '$0.00', desc: 'Sonic 光纤已于 11/19 取消（结算 $0.00）；误标为网费的公寓杂费已剔除。' },
       ],
       notesTitle: '备注',
-      notesHint: '仅需留意以下 2 项',
+      notesHint: '仅需留意以下 1 项',
       notes: [
         {
-          title: '1. PG&E 8月初 – 09/21 空窗期',
-          tag: '已核实',
-          desc: '已核对 PG&E 账号 ****7896-1：09/01 账单（旧址，08/24 关户）结余 -$2,618.47，10/21 账单期初结余完全一致（-$2,618.47，<strong>期间无任何新账单</strong>），731 Grand Ave 从 <strong>09/22/2026</strong> 起开始计费。请确认 8月初–09/21 是否由其他账户支付。',
-        },
-        {
-          title: '2. Xfinity 12/13 之后网费',
+          title: 'Xfinity 12/13 之后网费',
           tag: '留意下期',
           desc: '最近一期（~11/14–12/13，12/10 扣款 $51.49）已作为第4期计入 Jenn 应付；截至 12/29 暂无新一笔扣款。建议确认是否已取消或过户，避免 1 月续扣。',
         },
@@ -1000,7 +1004,7 @@
         '731 Grand Ave 水电网垃圾账单汇总（2026年8月–12月，Hank 11/13 搬出）',
         `账单总额：${fmt(GRAND.total)}`,
         `• Jenn 应付 Hank：${fmt(GRAND.jenn)}`,
-        `  - PG&E 电费：${fmt(24459)}（总 ${fmt(40057)}）`,
+        `  - PG&E 电费：${fmt(35502)}（总 ${fmt(62144)}）`,
         `  - Cal Water 水费：${fmt(5665)}（总 ${fmt(17670)}）`,
         `  - SSF Scavenger 垃圾：${fmt(13955)}（总 ${fmt(20597)}）`,
         `  - Xfinity 网费：${fmt(17873)}（总 ${fmt(30596)}）`,
