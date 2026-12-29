@@ -449,17 +449,19 @@
   const STATEMENTS = [
     {
       title: { en: 'Statement 1 — Oct 2026 Bill', zh: '第1期 — 2026年10月账单' },
-      billDate: { en: 'Billed 10/05/2026 · Paid 10/21/2026', zh: '10/05/2026 出账 · 10/21/2026 扣款' },
-      period: { en: '~09/02/2026 – 10/01/2026', zh: '~09/02/2026 – 10/01/2026' },
+      billDate: { en: 'Billed 10/02/2026 · Paid 10/21/2026', zh: '10/02/2026 出账 · 10/21/2026 扣款' },
+      period: { en: '09/01/2026 – 10/01/2026 (31 days · 3 CCF / 2,244 gal)', zh: '09/01/2026 – 10/01/2026（31天 · 3 CCF / 2,244 加仑）' },
+      splitBadge: { en: '27/31d × 50%', zh: '27/31天 × 50%' },
       isFinal: false,
       total: 4898,
-      adu: 2449,
-      main: 2449,
+      adu: 2133,
+      main: 2765,
     },
     {
       title: { en: 'Statement 2 — Nov 2026 Bill', zh: '第2期 — 2026年11月账单' },
-      billDate: { en: 'Billed 11/02/2026 · Paid 11/18/2026', zh: '11/02/2026 出账 · 11/18/2026 扣款' },
-      period: { en: '~10/02/2026 – 11/01/2026', zh: '~10/02/2026 – 11/01/2026' },
+      billDate: { en: 'Billed 10/30/2026 · Paid 11/18/2026', zh: '10/30/2026 出账 · 11/18/2026 扣款' },
+      period: { en: '10/02/2026 – 10/29/2026 (28 days · 4 CCF / 2,992 gal)', zh: '10/02/2026 – 10/29/2026（28天 · 4 CCF / 2,992 加仑）' },
+      splitBadge: { en: '50% / 50%', zh: '50% / 50%' },
       isFinal: false,
       total: 5774,
       adu: 2887,
@@ -467,8 +469,9 @@
     },
     {
       title: { en: 'Statement 3 — Dec 2026 Bill', zh: '第3期 — 2026年12月账单' },
-      billDate: { en: 'Billed 12/01/2026 · Paid 12/21/2026', zh: '12/01/2026 出账 · 12/21/2026 扣款' },
-      period: { en: '~11/01/2026 – 11/30/2026', zh: '~11/01/2026 – 11/30/2026' },
+      billDate: { en: 'Billed 11/30/2026 · Paid 12/21/2026', zh: '11/30/2026 出账 · 12/21/2026 扣款' },
+      period: { en: '10/30/2026 – 11/30/2026 (32 days · 3 CCF / 2,244 gal)', zh: '10/30/2026 – 11/30/2026（32天 · 3 CCF / 2,244 加仑）' },
+      splitBadge: { en: '50% / 50%', zh: '50% / 50%' },
       isFinal: true,
       total: 5017,
       adu: 2509,
@@ -476,7 +479,7 @@
     },
   ];
 
-  const TOTALS = { total: 15689, adu: 7845, main: 7844 };
+  const TOTALS = { total: 15689, adu: 7529, main: 8160 };
 
   const I18N = {
     en: {
@@ -486,7 +489,7 @@
       pageSubtitle: 'California Water Service (Cal Water) · Shared Master Meter at 731 Grand Ave, South San Francisco, CA 94080 · Acct ****4464',
       badges: [
         'Lease Start: <strong>Sep 5, 2026</strong>',
-        'Period Covered: <strong>Sep – Nov 2026</strong>',
+        'Period Covered: <strong>Sep 5 – Nov 30, 2026</strong>',
         'Statement Date: <strong>Dec 29, 2026</strong>',
       ],
       btnCopy: 'Copy Summary',
@@ -494,34 +497,33 @@
       btnLang: '中文',
       copied: 'Water bill summary copied to clipboard',
       kpis: [
-        { cls: 'highlight', label: 'ADU Share Due (50%)', val: fmt(TOTALS.adu), meta: '731A Grand Ave · 3 statements' },
+        { cls: 'highlight', label: 'ADU Share Due (50%)', val: fmt(TOTALS.adu), meta: '731A Grand Ave · 3 statements (prorated from 09/05)' },
         { cls: '', label: 'Total Cal Water Bills', val: fmt(TOTALS.total), meta: 'Actual provider charges, no markup' },
-        { cls: '', label: 'Coverage Period', val: 'Sep – Nov', meta: 'Final bill through Nov 30, 2026' },
+        { cls: '', label: 'Coverage Period', val: 'Sep 5 – Nov 30', meta: 'Final bill through Nov 30, 2026' },
       ],
-      terms: '<strong>Allocation Terms (731A Lease, Section 7):</strong> The property is served by a shared master water meter covering both 731 Grand Ave (Main House) and 731A Grand Ave (ADU). ADU reimburses <strong>50% of actual Cal Water charges</strong> with no markup or administrative fee.',
+      terms: '<strong>Allocation Terms (731A Lease, Section 7):</strong> The property is served by a shared master water meter covering both 731 Grand Ave (Main House) and 731A Grand Ave (ADU). ADU reimburses <strong>50% of actual Cal Water charges</strong> with no markup or administrative fee. Statement 1 (09/01–10/01, 31 days) is prorated from the 09/05 lease start (27/31 days at $1.58/day).',
       tableTitle: 'Statement Breakdown',
-      tableHint: 'Rounding reconciled to the cent ($78.45 + $78.44 = $156.89)',
-      cols: ['Statement / Billing Date', 'Service Period', 'Actual Cal Water Bill', 'Split', 'ADU Share (50%)', 'Main House (50%)'],
-      splitBadge: '50% / 50%',
+      tableHint: 'Verified against official Cal Water PDFs ($75.29 + $81.60 = $156.89)',
+      cols: ['Statement / Billing Date', 'Service Period & Usage', 'Actual Cal Water Bill', 'Split', 'ADU Share', 'Main House'],
       finalBadge: 'Final Bill',
       footLabel: 'Total (3 Statements)',
       notesTitle: 'Notes',
       notesHint: 'Important details',
       notes: [
-        '<strong>Pre-Lease Period Excluded:</strong> The earlier Cal Water bill covering 08/14/2026 – 09/01/2026 (billed 09/02/2026, $19.81) was prior to the 09/05/2026 lease start date and is <strong>not charged</strong> to 731A ($0.00).',
-        '<strong>Account Closed Nov 30, 2026:</strong> Cal Water account ****4464 closed on 11/30/2026, so the 12/01/2026 statement ($50.17) is the final bill under this account. Water service from 12/01/2026 onward will be billed separately.',
-        '<strong>Documentation:</strong> Copies of the original Cal Water statements and payment confirmations are available upon request.',
+        '<strong>Pre-Lease Days Excluded:</strong> Both the earlier bill for 08/14/2026 – 08/31/2026 (billed 09/01/2026, $19.81) and the 4 pre-lease days 09/01/2026 – 09/04/2026 ($6.32) in the 10/02/2026 bill occurred prior to the 09/05/2026 lease start date and are <strong>excluded</strong> from 731A ($0.00).',
+        '<strong>Account Closed Nov 30, 2026:</strong> Cal Water account ****4464 closed on 11/30/2026; the 11/30/2026 statement ($50.17, covering 10/30–11/30) is the final bill under this account. Water service from 12/01/2026 onward will be billed separately.',
+        '<strong>Documentation:</strong> Copies of the original Cal Water PDF statements and payment confirmations are available upon request.',
       ],
       footer: 'Prepared: Dec 29, 2026 · 731A Grand Ave Water Reimbursement Statement · Provider: California Water Service (Acct ****4464)',
       copyLines: () => [
-        '731A Grand Ave (ADU) — Water Utility Statement (Sep–Nov 2026)',
+        '731A Grand Ave (ADU) — Water Utility Statement (Sep 5 – Nov 30, 2026)',
         'Provider: Cal Water (Acct ****4464) · 50/50 shared master meter per Lease §7',
-        '• Oct 2026 Bill (10/05, ~09/02–10/01): $48.98 → ADU 50%: $24.49',
-        '• Nov 2026 Bill (11/02, ~10/02–11/01): $57.74 → ADU 50%: $28.87',
-        '• Dec 2026 Final Bill (12/01, ~11/01–11/30): $50.17 → ADU 50%: $25.09',
-        'Total Cal Water Billed: $156.89',
-        'Total ADU Share Due (50%): $78.45',
-        '(Pre-lease bill 08/14–09/01 excluded; account closed 11/30/2026.)',
+        '• Bill 1 (10/02, 09/01–10/01, 31d): $48.98 → 27/31d × 50% (from 09/05): $21.33',
+        '• Bill 2 (10/30, 10/02–10/29, 28d): $57.74 → 50%: $28.87',
+        '• Bill 3 Final (11/30, 10/30–11/30, 32d): $50.17 → 50%: $25.09',
+        'Total Cal Water Billed (3 statements): $156.89',
+        'Total ADU Share Due: $75.29',
+        '(Excludes 08/14–08/31 $19.81 & 09/01–09/04 $6.32 pre-lease; account closed 11/30/2026.)',
       ].join('\n'),
     },
     zh: {
@@ -531,7 +533,7 @@
       pageSubtitle: 'California Water Service (Cal Water) · 731 Grand Ave 共用总水表（South San Francisco, CA 94080）· 账号 ****4464',
       badges: [
         '租约起租日：<strong>2026-09-05</strong>',
-        '计费区间：<strong>2026年9月 – 11月</strong>',
+        '计费区间：<strong>2026-09-05 – 2026-11-30</strong>',
         '出单日期：<strong>2026-12-29</strong>',
       ],
       btnCopy: '复制汇总文本',
@@ -539,34 +541,33 @@
       btnLang: 'English',
       copied: '水费汇总文本已复制到剪贴板',
       kpis: [
-        { cls: 'highlight', label: 'ADU 应付水费（50%）', val: fmt(TOTALS.adu), meta: '731A Grand Ave · 共 3 期账单' },
+        { cls: 'highlight', label: 'ADU 应付水费（50%）', val: fmt(TOTALS.adu), meta: '731A Grand Ave · 共 3 期账单（自 09/05 起算）' },
         { cls: '', label: 'Cal Water 账单总额', val: fmt(TOTALS.total), meta: '按水厂实际账单计收，无加价' },
-        { cls: '', label: '账单覆盖期间', val: '9月 – 11月', meta: '最终账单截止 2026-11-30' },
+        { cls: '', label: '账单覆盖期间', val: '09/05 – 11/30', meta: '最终账单截止 2026-11-30' },
       ],
-      terms: '<strong>分摊依据（731A 租约第 7 条）：</strong>房屋与主屋（731 Grand Ave）共用一个 Cal Water 总水表，ADU（731A Grand Ave）按实际水费账单承担 <strong>50%</strong>，不加收任何手续费或管理费。',
+      terms: '<strong>分摊依据（731A 租约第 7 条）：</strong>房屋与主屋（731 Grand Ave）共用一个 Cal Water 总水表，ADU（731A Grand Ave）按实际水费账单承担 <strong>50%</strong>，不加收任何手续费或管理费。第 1 期（09/01–10/01，31天）已按 09/05 起租日折算（27/31 天，$1.58/天）。',
       tableTitle: '逐期水费明细',
-      tableHint: '已按分平账（$78.45 + $78.44 = $156.89）',
-      cols: ['账单 / 出账日期', '用水周期', 'Cal Water 实际账单', '分摊比例', 'ADU 应付 (50%)', '主屋 (50%)'],
-      splitBadge: '50% / 50%',
+      tableHint: '已按 Cal Water 官网 PDF 原件核对（$75.29 + $81.60 = $156.89）',
+      cols: ['账单 / 出账日期', '用水周期与用量', 'Cal Water 实际账单', '分摊比例', 'ADU 应付', '主屋'],
       finalBadge: '最终账单',
       footLabel: '合计（3 期）',
       notesTitle: '备注说明',
       notesHint: '供核对参考',
       notes: [
-        '<strong>起租前账单不计入：</strong>08/14/2026 – 09/01/2026 期间水费（09/02/2026 出账，$19.81）发生在 09/05/2026 租约起租之前，<strong>未向 731A 收取</strong>（$0.00）。',
-        '<strong>原账户已于 11/30 关户：</strong>Cal Water 账号 ****4464 已于 2026-11-30 停止服务，12/01/2026 账单（$50.17）为该账户最后一期。2026-12-01 起的水费将另行结算。',
-        '<strong>账单凭证：</strong>如需查看 Cal Water 原始账单或扣款记录，可随时索取。',
+        '<strong>起租前天数已剔除：</strong>08/14/2026 – 08/31/2026 账单（09/01 出账，$19.81）以及 10/02 账单中的 09/01 – 09/04 共 4 天（$6.32）均在 09/05 起租之前，<strong>未向 731A 收取</strong>（$0.00）。',
+        '<strong>原账户已于 11/30 关户：</strong>Cal Water 账号 ****4464 已于 2026-11-30 停止服务，11/30/2026 账单（$50.17，10/30–11/30）为该账户最后一期。2026-12-01 起的水费将另行结算。',
+        '<strong>账单凭证：</strong>如需查看 Cal Water 原始 PDF 账单或扣款记录，可随时索取。',
       ],
       footer: '出单日期：2026-12-29 · 731A Grand Ave 水费分摊账单 · 服务商：California Water Service（账号 ****4464）',
       copyLines: () => [
-        '731A Grand Ave（ADU）水费分摊账单（2026年9月–11月）',
+        '731A Grand Ave（ADU）水费分摊账单（2026-09-05 – 2026-11-30）',
         '服务商：Cal Water（账号 ****4464）· 按租约第7条与主屋五五开',
-        '• 10月账单（10/05 出账，~09/02–10/01）：$48.98 → ADU 50%：$24.49',
-        '• 11月账单（11/02 出账，~10/02–11/01）：$57.74 → ADU 50%：$28.87',
-        '• 12月最终账单（12/01 出账，~11/01–11/30）：$50.17 → ADU 50%：$25.09',
-        '水费账单总额：$156.89',
-        'ADU 应付合计（50%）：$78.45',
-        '（已剔除 08/14–09/01 起租前账单；原账户已于 11/30/2026 关户。）',
+        '• 10月账单（10/02 出账，09/01–10/01，31天）：$48.98 → 27/31天 × 50%：$21.33',
+        '• 11月账单（10/30 出账，10/02–10/29，28天）：$57.74 → 50%：$28.87',
+        '• 12月最终账单（11/30 出账，10/30–11/30，32天）：$50.17 → 50%：$25.09',
+        '水费账单总额（3期）：$156.89',
+        'ADU 应付合计：$75.29',
+        '（已剔除 08/14–08/31 $19.81 及 09/01–09/04 $6.32 起租前费用；原账户已于 11/30/2026 关户。）',
       ].join('\n'),
     },
   };
@@ -615,7 +616,7 @@
         </td>
         <td style="color:var(--text-muted);font-size:13px;">${s.period[l]}</td>
         <td class="right num" style="font-weight:600;">${fmt(s.total)}</td>
-        <td><span class="pill">${t.splitBadge}</span></td>
+        <td><span class="pill">${s.splitBadge[l]}</span></td>
         <td class="right num col-adu">${fmt(s.adu)}</td>
         <td class="right num col-main">${fmt(s.main)}</td>
       </tr>
