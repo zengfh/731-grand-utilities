@@ -633,16 +633,16 @@
         en: 'Official PG&E Energy Statement PDFs (overpayments & other addresses excluded)',
         zh: '官网 PDF 实际账单（已剔除溢缴款及其他地址）',
       },
-      total: 62144,
-      sub: [26642, 35502, 0],
+      total: 60344,
+      sub: [25742, 34602, 0],
       items: [
         {
           title: { en: 'PG&E Bill 1 (Pre-09/22 Transfer)', zh: 'PG&E 第1期（09/22 前结转）' },
-          period: { en: '08/04/2026 – 09/21/2026 (49 days)', zh: '08/04/2026 – 09/21/2026（49天）' },
+          period: { en: '08/14/2026 – 09/21/2026 (39 days)', zh: '08/14/2026 – 09/21/2026（39天）' },
           tag: { en: 'Shared 50/50', zh: '共摊 50/50' },
           tagCls: 'pill-shared',
-          amount: 22087,
-          cents: [11044, 11043, 0],
+          amount: 20287,
+          cents: [10144, 10143, 0],
           source: { en: 'PG&E Transfer', zh: 'PG&E 结转' },
           sourceCls: 'pill-pge',
           detail: {
@@ -872,7 +872,7 @@
     },
   ];
 
-  const GRAND = { total: 131007, hank: 50167, jenn: 72995, adu: 7845 };
+  const GRAND = { total: 129207, hank: 49267, jenn: 72095, adu: 7845 };
 
   const I18N = {
     en: {
@@ -894,7 +894,7 @@
         { cls: 'jenn', label: 'Jenn Owes Hank', val: fmt(GRAND.jenn), meta: 'Shared period + post-11/13 main house bills' },
         { cls: 'adu', label: 'ADU Tenant Owes Hank', val: fmt(GRAND.adu), meta: '50% of Cal Water Bills 2–4 (shared meter)' },
         { cls: 'hank', label: "Hank's Share", val: fmt(GRAND.hank), meta: 'Through Nov 12, 2026 only' },
-        { cls: '', label: 'Total 731 Utility Bills', val: fmt(GRAND.total), meta: 'Reconciled: H + J + A = $1,310.07' },
+        { cls: '', label: 'Total 731 Utility Bills', val: fmt(GRAND.total), meta: 'Reconciled: H + J + A = $1,292.07' },
       ],
       rules: [
         '<strong>Electricity (PG&amp;E — no gas), Garbage (SSF Scavenger), Internet (Xfinity):</strong><br />Early Aug – Nov 12: Hank &amp; Jenn <strong>50% / 50%</strong> · From Nov 13 onward: <strong>Jenn 100%</strong>.',
@@ -935,7 +935,7 @@
         '731 Grand Ave Utility Bill Split (Aug–Dec 2026 · Hank moved out 11/13)',
         `Total Bills: ${fmt(GRAND.total)}`,
         `• Jenn owes Hank: ${fmt(GRAND.jenn)}`,
-        `  - PG&E Electricity: ${fmt(35502)} (Total ${fmt(62144)})`,
+        `  - PG&E Electricity: ${fmt(34602)} (Total ${fmt(60344)})`,
         `  - Cal Water: ${fmt(5665)} (Total ${fmt(17670)})`,
         `  - SSF Scavenger Garbage: ${fmt(13955)} (Total ${fmt(20597)})`,
         `  - Xfinity Internet: ${fmt(17873)} (Total ${fmt(30596)})`,
@@ -963,7 +963,7 @@
         { cls: 'jenn', label: 'Jenn 应付 Hank', val: fmt(GRAND.jenn), meta: '共摊期 + 11/13 后主屋全部账单' },
         { cls: 'adu', label: 'ADU 房客应付 Hank', val: fmt(GRAND.adu), meta: 'Cal Water 第2–4期总水表 50%' },
         { cls: 'hank', label: 'Hank 自付部分', val: fmt(GRAND.hank), meta: '仅承担入住至 11/12 期间份额' },
-        { cls: '', label: '731 账单总额', val: fmt(GRAND.total), meta: '校验：H + J + A = $1,310.07' },
+        { cls: '', label: '731 账单总额', val: fmt(GRAND.total), meta: '校验：H + J + A = $1,292.07' },
       ],
       rules: [
         '<strong>电费（PG&amp;E，无燃气）、垃圾（SSF Scavenger）、网费（Xfinity）：</strong><br />8月初 – 11/12：Hank 与 Jenn <strong>五五开（50% / 50%）</strong> · 11/13 起：全部归 <strong>Jenn（100%）</strong>。',
@@ -1004,7 +1004,7 @@
         '731 Grand Ave 水电网垃圾账单汇总（2026年8月–12月，Hank 11/13 搬出）',
         `账单总额：${fmt(GRAND.total)}`,
         `• Jenn 应付 Hank：${fmt(GRAND.jenn)}`,
-        `  - PG&E 电费：${fmt(35502)}（总 ${fmt(62144)}）`,
+        `  - PG&E 电费：${fmt(34602)}（总 ${fmt(60344)}）`,
         `  - Cal Water 水费：${fmt(5665)}（总 ${fmt(17670)}）`,
         `  - SSF Scavenger 垃圾：${fmt(13955)}（总 ${fmt(20597)}）`,
         `  - Xfinity 网费：${fmt(17873)}（总 ${fmt(30596)}）`,
