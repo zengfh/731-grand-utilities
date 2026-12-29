@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>731 Grand Ave Utility Bill Split (Aug–Dec 2026)</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --surface-muted: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-subtle: #64748b;
+    --accent: #1d4ed8;
+    --jenn: #7c3aed;
+    --jenn-border: #ddd6fe;
+    --adu: #0f766e;
+    --adu-border: #99f6e4;
+    --hank: #334155;
+    --hank-border: #cbd5e1;
+    --warn-bg: #fffbeb;
+    --warn-border: #fde68a;
+    --warn-text: #92400e;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+      "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 56px;
+  }
+
+  /* Header */
+  .header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .header h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 0 0 14px;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .badge strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    background: var(--surface-muted);
+    border-color: #94a3b8;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: #1e40af;
+    border-color: #1e40af;
+  }
+
+  .btn-lang {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: #eff6ff;
+  }
+
+  .btn-lang:hover {
+    background: #dbeafe;
+    border-color: #1e40af;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 999;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .kpi.jenn {
+    background: linear-gradient(180deg, #faf8ff 0%, #ffffff 100%);
+    border-color: var(--jenn-border);
+  }
+
+  .kpi.adu {
+    background: linear-gradient(180deg, #f3fcfb 0%, #ffffff 100%);
+    border-color: var(--adu-border);
+  }
+
+  .kpi.hank {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    border-color: var(--hank-border);
+  }
+
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-subtle);
+    margin-bottom: 6px;
+  }
+
+  .kpi.jenn .kpi-label { color: var(--jenn); }
+  .kpi.adu .kpi-label { color: var(--adu); }
+  .kpi.hank .kpi-label { color: var(--hank); }
+
+  .kpi-value {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    line-height: 1.15;
+  }
+
+  .kpi.jenn .kpi-value { color: #5b21b6; }
+  .kpi.adu .kpi-value { color: #115e59; }
+
+  .kpi-meta {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-subtle);
+  }
+
+  /* Rules Strip */
+  .rules {
+    margin-top: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    font-size: 13px;
+    color: var(--text-muted);
+    box-shadow: var(--shadow);
+  }
+
+  .rules strong { color: var(--text); }
+
+  /* Filter Bar */
+  .filter-bar {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .tabs {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 4px;
+    border-radius: 10px;
+    gap: 3px;
+    box-shadow: var(--shadow);
+  }
+
+  .tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .tab:hover { color: var(--text); }
+
+  .tab.active {
+    background: #eff6ff;
+    color: var(--accent);
+  }
+
+  /* Cards & Tables */
+  .card {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .card-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .card-header span {
+    font-size: 12.5px;
+    color: var(--text-subtle);
+  }
+
+  .table-wrap { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  thead th {
+    background: var(--surface-muted);
+    color: var(--text-subtle);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  thead th.right, tbody td.right, tfoot td.right {
+    text-align: right;
+  }
+
+  tbody td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  tr.group-row td {
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  tr.group-row .group-meta {
+    font-weight: 400;
+    color: var(--text-subtle);
+    margin-left: 8px;
+    font-size: 12px;
+  }
+
+  tr.subtotal-row td {
+    background: #fcfdff;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-top: 1px dashed var(--border-strong);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 14px;
+  }
+
+  tfoot td {
+    background: #f1f5f9;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 14px;
+    border-top: 2px solid var(--border-strong);
+  }
+
+  .col-jenn { color: #5b21b6; font-weight: 600; }
+  .col-adu { color: #115e59; font-weight: 600; }
+  .col-hank { color: #334155; }
+  .muted-zero { color: #cbd5e1; font-weight: 400; }
+
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .pill-pge { background: #fef3c7; color: #92400e; }
+  .pill-mail { background: #e0f2fe; color: #075985; }
+  .pill-monarch { background: #ede9fe; color: #5b21b6; }
+  .pill-post { background: #fee2e2; color: #991b1b; }
+  .pill-shared { background: #dcfce7; color: #166534; }
+  .pill-prorate { background: #dbeafe; color: #1e40af; }
+
+  .bill-title { font-weight: 600; color: var(--text); }
+  .bill-sub { font-size: 12px; color: var(--text-subtle); margin-top: 2px; }
+  .formula-note { font-size: 12px; color: var(--text-muted); max-width: 260px; }
+
+  /* Two-column lower section */
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+
+  .two-col .card { margin-top: 0; }
+  .list-body { padding: 14px 20px 18px; }
+
+  .audit-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .audit-list li {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+  }
+
+  .audit-list.warn li {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: #451a03;
+  }
+
+  .audit-list .li-title {
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .audit-list.warn .li-title { color: var(--warn-text); }
+  .audit-list .li-desc { color: var(--text-muted); font-size: 12.5px; }
+  .audit-list.warn .li-desc { color: #78350f; }
+
+  .footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-subtle);
+  }
+
+  /* View Filter states */
+  body.view-jenn .only-adu-col,
+  body.view-jenn .only-hank-col {
+    display: none;
+  }
+
+  body.view-adu .only-jenn-col,
+  body.view-adu .only-hank-col,
+  body.view-adu tr.non-water {
+    display: none;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rules, .two-col { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 560px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+    .header { padding: 18px; }
+    .header h1 { font-size: 20px; }
+    .actions { margin-left: 0; }
+  }
+
+  /* Print */
+  @media print {
+    @page { margin: 12mm; }
+    body { background: #fff; }
+    .container { max-width: none; padding: 0; }
+    .actions, .filter-bar, .toast { display: none !important; }
+    .header, .kpi, .card, .rules { box-shadow: none !important; break-inside: avoid; }
+    .card { margin-top: 12px; }
+    .table-wrap { overflow: visible; }
+    tbody tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Header -->
+  <header class="header">
+    <div>
+      <h1 id="pageTitle"></h1>
+      <p class="subtitle" id="pageSubtitle"></p>
+      <div class="badges" id="headerBadges"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btnCopy" type="button"></button>
+      <button class="btn btn-primary" id="btnPrint" type="button"></button>
+      <button class="btn btn-lang" id="btnLang" type="button" aria-label="Switch language">中文</button>
+    </div>
+  </header>
+
+  <!-- KPI Summary -->
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <!-- Split Rules -->
+  <section class="rules" id="rulesBox"></section>
+
+  <!-- View Filter Tabs -->
+  <div class="filter-bar">
+    <div class="tabs" role="tablist" id="viewTabs">
+      <button class="tab active" type="button" data-view="all"></button>
+      <button class="tab" type="button" data-view="jenn"></button>
+      <button class="tab" type="button" data-view="adu"></button>
+    </div>
+  </div>
+
+  <!-- Category Summary Table -->
+  <section class="card">
+    <div class="card-header">
+      <h2 id="summaryTitle"></h2>
+      <span id="summaryHint"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead id="summaryHead"></thead>
+        <tbody id="summaryBody"></tbody>
+        <tfoot id="summaryFoot"></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- Full Line-Item Table -->
+  <section class="card">
+    <div class="card-header">
+      <h2 id="detailTitle"></h2>
+      <span id="detailHint"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead id="detailHead"></thead>
+        <tbody id="detailBody"></tbody>
+        <tfoot id="detailFoot"></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- Excluded & Notes -->
+  <section class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <h2 id="excludedTitle"></h2>
+        <span id="excludedHint"></span>
+      </div>
+      <div class="list-body">
+        <ul class="audit-list" id="excludedList"></ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 id="notesTitle"></h2>
+        <span id="notesHint"></span>
+      </div>
+      <div class="list-body">
+        <ul class="audit-list warn" id="notesList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="footerText"></footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const state = {
+    lang: urlParams.get('lang') === 'zh' ? 'zh' : 'en',
+    view: 'all',
+  };
+
+  function fmt(cents) {
+    const abs = Math.abs(cents) / 100;
+    const str = '$' + abs.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return cents < 0 ? '-' + str : str;
+  }
+
+  function fmtMaybeZero(cents, cls) {
+    if (cents === 0) return '<span class="muted-zero">$0.00</span>';
+    return `<span class="${cls}">${fmt(cents)}</span>`;
+  }
+
+  // Verified settled figures in cents (every row & column sums exactly)
+  const GROUPS = [
+    {
+      id: 'pge',
+      icon: '⚡',
+      isWater: false,
+      name: { en: 'PG&E Electricity', zh: 'PG&E 电费' },
+      account: { en: 'Acct ****7896-1 · All-electric (no gas)', zh: '账号 ****7896-1 · 纯电（无燃气）' },
+      note: {
+        en: 'Official PG&E Energy Statement PDFs (overpayments & other addresses excluded)',
+        zh: '官网 PDF 实际账单（已剔除溢缴款及其他地址）',
+      },
+      total: 40057,
+      sub: [15598, 24459, 0],
+      items: [
+        {
+          title: { en: 'PG&E Bill 1 (Stmt 10/21/2026)', zh: 'PG&E 第1期（账单日 10/21/2026）' },
+          period: { en: '09/22/2026 – 10/13/2026 (22 days)', zh: '09/22/2026 – 10/13/2026（22天）' },
+          tag: { en: 'Shared 50/50', zh: '共摊 50/50' },
+          tagCls: 'pill-shared',
+          amount: 12076,
+          cents: [6038, 6038, 0],
+          source: { en: 'PG&E PDF', zh: 'PG&E PDF' },
+          sourceCls: 'pill-pge',
+          detail: {
+            en: 'Delivery $100.60 + WestLight Generation $20.16',
+            zh: 'Delivery $100.60 + WestLight 发电 $20.16',
+          },
+        },
+        {
+          title: { en: 'PG&E Bill 2 (Stmt 11/19/2026)', zh: 'PG&E 第2期（账单日 11/19/2026）' },
+          period: { en: '10/14/2026 – 11/12/2026 (30 days)', zh: '10/14/2026 – 11/12/2026（30天）' },
+          tag: { en: 'Shared 50/50', zh: '共摊 50/50' },
+          tagCls: 'pill-shared',
+          amount: 19120,
+          cents: [9560, 9560, 0],
+          source: { en: 'PG&E PDF', zh: 'PG&E PDF' },
+          sourceCls: 'pill-pge',
+          detail: {
+            en: 'Delivery $159.29 + WestLight Generation $31.91',
+            zh: 'Delivery $159.29 + WestLight 发电 $31.91',
+          },
+        },
+        {
+          title: { en: 'PG&E Bill 3 — Final (Stmt 12/08/2026)', zh: 'PG&E 第3期 Final（账单日 12/08/2026）' },
+          period: { en: '11/13/2026 – 11/24/2026 (12 days, CLOSED)', zh: '11/13/2026 – 11/24/2026（12天，已关户）' },
+          tag: { en: 'Post-move 100% Jenn', zh: '搬出后 100% Jenn' },
+          tagCls: 'pill-post',
+          amount: 8861,
+          cents: [0, 8861, 0],
+          source: { en: 'PG&E PDF', zh: 'PG&E PDF' },
+          sourceCls: 'pill-pge',
+          detail: {
+            en: 'Delivery $73.76 + WestLight $14.85 (excl. $15.90 New Residence)',
+            zh: 'Delivery $73.76 + WestLight $14.85（已剔除新公寓 $15.90）',
+          },
+        },
+      ],
+    },
+    {
+      id: 'water',
+      icon: '💧',
+      isWater: true,
+      name: { en: 'Cal Water', zh: 'Cal Water 水费' },
+      account: { en: 'Acct ****4464 · Started 08/14, Stopped 11/30', zh: '账号 ****4464 · 08/14 开通，11/30 停水' },
+      note: {
+        en: 'Autopay charges + Cal Water billing confirmation emails (shared master meter with ADU)',
+        zh: '自动扣款流水 + Cal Water 账单邮件（与 ADU 共用总水表）',
+      },
+      total: 17670,
+      sub: [4160, 5665, 7845],
+      items: [
+        {
+          title: { en: 'Water Bill 1 (Billed 09/02, Paid 09/21)', zh: '水费第1期（09/02 出账，09/21 扣款）' },
+          period: { en: '08/14/2026 – 09/01/2026 (Pre-ADU lease)', zh: '08/14/2026 – 09/01/2026（ADU 起租前）' },
+          tag: { en: 'Pre-ADU 50/50', zh: '起租前 50/50' },
+          tagCls: 'pill-prorate',
+          amount: 1981,
+          cents: [990, 991, 0],
+          source: { en: 'Autopay + Email', zh: '流水 + 邮件' },
+          sourceCls: 'pill-monarch',
+          detail: {
+            en: 'Prior to 09/05 ADU lease start: 50% Hank / 50% Jenn',
+            zh: '09/05 ADU 起租前：Hank 与 Jenn 五五开',
+          },
+        },
+        {
+          title: { en: 'Water Bill 2 (Billed 10/05, Paid 10/21)', zh: '水费第2期（10/05 出账，10/21 扣款）' },
+          period: { en: '~09/02/2026 – 10/01/2026', zh: '~09/02/2026 – 10/01/2026' },
+          tag: { en: '1/4 · 1/4 · 1/2', zh: '1/4 · 1/4 · 1/2' },
+          tagCls: 'pill-shared',
+          amount: 4898,
+          cents: [1225, 1224, 2449],
+          source: { en: 'Autopay + Email', zh: '流水 + 邮件' },
+          sourceCls: 'pill-monarch',
+          detail: {
+            en: 'Shared meter: 25% Hank / 25% Jenn / 50% ADU',
+            zh: '总水表共摊：Hank 25% / Jenn 25% / ADU 50%',
+          },
+        },
+        {
+          title: { en: 'Water Bill 3 (Billed 11/02, Paid 11/18)', zh: '水费第3期（11/02 出账，11/18 扣款）' },
+          period: { en: '~10/02/2026 – 11/01/2026', zh: '~10/02/2026 – 11/01/2026' },
+          tag: { en: '1/4 · 1/4 · 1/2', zh: '1/4 · 1/4 · 1/2' },
+          tagCls: 'pill-shared',
+          amount: 5774,
+          cents: [1443, 1444, 2887],
+          source: { en: 'Autopay + Email', zh: '流水 + 邮件' },
+          sourceCls: 'pill-monarch',
+          detail: {
+            en: 'Shared meter: 25% Hank / 25% Jenn / 50% ADU',
+            zh: '总水表共摊：Hank 25% / Jenn 25% / ADU 50%',
+          },
+        },
+        {
+          title: { en: 'Water Bill 4 — Final (Billed 12/01, Paid 12/21)', zh: '水费第4期 Final（12/01 出账，12/21 扣款）' },
+          period: { en: '~11/01/2026 – 11/30/2026 (30 days)', zh: '~11/01/2026 – 11/30/2026（30天）' },
+          tag: { en: 'Prorated (12/30d)', zh: '按日折算（12/30天）' },
+          tagCls: 'pill-prorate',
+          amount: 5017,
+          cents: [502, 2006, 2509],
+          source: { en: 'Autopay + Email', zh: '流水 + 邮件' },
+          sourceCls: 'pill-monarch',
+          detail: {
+            en: '12d shared (1/4·1/4·1/2) + 18d post (0·1/2·1/2) = H 10% / J 40% / A 50%',
+            zh: '12天共摊 + 18天搬出后 = H 10% / J 40% / A 50%',
+          },
+        },
+      ],
+    },
+    {
+      id: 'garbage',
+      icon: '🗑️',
+      isWater: false,
+      name: { en: 'SSF Scavenger (Garbage)', zh: 'SSF Scavenger 垃圾费' },
+      account: { en: 'Acct ****6957 · Started 08/20, Final Pickup 12/31', zh: '账号 ****6957 · 08/20 起，12/31 最后清运' },
+      note: {
+        en: 'Combined $205.97 autopay on 11/02 broken down from Invoice #0001746884 PDF',
+        zh: '11/02 合并扣款 $205.97，按 Invoice #0001746884 PDF 拆分',
+      },
+      total: 20597,
+      sub: [6642, 13955, 0],
+      items: [
+        {
+          title: { en: 'Prior Invoice #0001719812 (08/26/2026)', zh: '前账单 Invoice #0001719812（08/26 开票）' },
+          period: { en: '08/16/2026 – 09/30/2026 (1.5 mo @ $45.77)', zh: '08/16/2026 – 09/30/2026（1.5个月 × $45.77）' },
+          tag: { en: 'Shared 50/50', zh: '共摊 50/50' },
+          tagCls: 'pill-shared',
+          amount: 6866,
+          cents: [3433, 3433, 0],
+          source: { en: 'Invoice PDF', zh: '发票 PDF' },
+          sourceCls: 'pill-mail',
+          detail: {
+            en: '32-gal residential trash service',
+            zh: '32 加仑住宅垃圾清运',
+          },
+        },
+        {
+          title: { en: 'Q4 Invoice #0001746884 (11/01/2026)', zh: 'Q4 账单 Invoice #0001746884（11/01 开票）' },
+          period: { en: '10/01/2026 – 12/31/2026 (92 days)', zh: '10/01/2026 – 12/31/2026（92天）' },
+          tag: { en: 'Prorated (43/92d)', zh: '按日折算（43/92天）' },
+          tagCls: 'pill-prorate',
+          amount: 13731,
+          cents: [3209, 10522, 0],
+          source: { en: 'Invoice PDF', zh: '发票 PDF' },
+          sourceCls: 'pill-mail',
+          detail: {
+            en: '43d shared ($64.18 → $32.09 each) + 49d post-move Jenn ($73.13)',
+            zh: '43天共摊（各 $32.09）+ 49天搬出后归 Jenn（$73.13）',
+          },
+        },
+      ],
+    },
+    {
+      id: 'internet',
+      icon: '🌐',
+      isWater: false,
+      name: { en: 'Comcast / Xfinity Internet', zh: 'Comcast / Xfinity 网费' },
+      account: { en: 'Acct ****0198 · Installed 08/19', zh: '账号 ****0198 · 08/19 安装' },
+      note: {
+        en: 'Autopay charges + Xfinity billing emails (free to ADU per lease)',
+        zh: '自动扣款流水 + Xfinity 账单邮件（租约约定 ADU 免费使用）',
+      },
+      total: 30596,
+      sub: [12723, 17873, 0],
+      items: [
+        {
+          title: { en: 'Internet Bill 1 (Stmt 08/14, Paid 09/09)', zh: '网费第1期（08/14 出账，09/09 扣款）' },
+          period: { en: '~08/14/2026 – 09/13/2026', zh: '~08/14/2026 – 09/13/2026' },
+          tag: { en: 'Shared 50/50', zh: '共摊 50/50' },
+          tagCls: 'pill-shared',
+          amount: 5149,
+          cents: [2575, 2574, 0],
+          source: { en: 'Autopay + Email', zh: '流水 + 邮件' },
+          sourceCls: 'pill-monarch',
+          detail: { en: '1 Gig monthly internet plan', zh: '1 Gig 计划月费' },
+        },
+        {
+          title: { en: 'Internet Bill 2 (Stmt 09/14, Paid 10/13)', zh: '网费第2期（09/14 出账，10/13 扣款）' },
+          period: { en: '~09/14/2026 – 10/13/2026 + Install Fee', zh: '~09/14/2026 – 10/13/2026 + 安装费' },
+          tag: { en: 'Shared 50/50', zh: '共摊 50/50' },
+          tagCls: 'pill-shared',
+          amount: 15149,
+          cents: [7574, 7575, 0],
+          source: { en: 'Autopay + Email', zh: '流水 + 邮件' },
+          sourceCls: 'pill-monarch',
+          detail: {
+            en: 'Monthly plan $51.49 + one-time tech install fee $100.00',
+            zh: '月费 $51.49 + 一次性技师安装费 $100.00',
+          },
+        },
+        {
+          title: { en: 'Internet Bill 3 (Stmt 10/14, Paid 11/10)', zh: '网费第3期（10/14 出账，11/10 扣款）' },
+          period: { en: '~10/14/2026 – 11/13/2026', zh: '~10/14/2026 – 11/13/2026' },
+          tag: { en: 'Shared 50/50', zh: '共摊 50/50' },
+          tagCls: 'pill-shared',
+          amount: 5149,
+          cents: [2574, 2575, 0],
+          source: { en: 'Autopay + Email', zh: '流水 + 邮件' },
+          sourceCls: 'pill-monarch',
+          detail: { en: '1 Gig monthly internet plan', zh: '1 Gig 计划月费' },
+        },
+        {
+          title: { en: 'Internet Bill 4 (Stmt 11/14, Paid 12/10)', zh: '网费第4期（11/14 出账，12/10 扣款）' },
+          period: { en: '~11/14/2026 – 12/13/2026', zh: '~11/14/2026 – 12/13/2026' },
+          tag: { en: 'Post-move 100% Jenn', zh: '搬出后 100% Jenn' },
+          tagCls: 'pill-post',
+          amount: 5149,
+          cents: [0, 5149, 0],
+          source: { en: 'Autopay + Email', zh: '流水 + 邮件' },
+          sourceCls: 'pill-monarch',
+          detail: { en: 'Post-move cycle billed 100% to Jenn', zh: '搬出后账期，全额归 Jenn' },
+        },
+      ],
+    },
+  ];
+
+  const GRAND = { total: 108920, hank: 39123, jenn: 61952, adu: 7845 };
+
+  const I18N = {
+    en: {
+      htmlLang: 'en',
+      docTitle: '731 Grand Ave Utility Bill Split (Aug–Dec 2026)',
+      pageTitle: '731 Grand Ave Utility Bill Split',
+      pageSubtitle: 'South San Francisco, CA 94080 (ADU: 731A Grand Ave) · All bills paid upfront by <strong>Hank</strong>',
+      badges: [
+        'Move-in: <strong>Early Aug 2026</strong>',
+        'Hank Move-out: <strong>Nov 13, 2026</strong> (shared thru 11/12)',
+        'ADU Lease Start: <strong>Sep 5, 2026</strong>',
+        'As of: <strong>Dec 29, 2026</strong>',
+      ],
+      btnCopy: 'Copy Summary',
+      btnPrint: 'Print / Save PDF',
+      btnLang: '中文',
+      copied: 'Summary copied to clipboard',
+      kpis: [
+        { cls: 'jenn', label: 'Jenn Owes Hank', val: fmt(GRAND.jenn), meta: 'Shared period + post-11/13 main house bills' },
+        { cls: 'adu', label: 'ADU Tenant Owes Hank', val: fmt(GRAND.adu), meta: '50% of Cal Water Bills 2–4 (shared meter)' },
+        { cls: 'hank', label: "Hank's Share", val: fmt(GRAND.hank), meta: 'Through Nov 12, 2026 only' },
+        { cls: '', label: 'Total 731 Utility Bills', val: fmt(GRAND.total), meta: 'Reconciled: H + J + A = $1,089.20' },
+      ],
+      rules: [
+        '<strong>Electricity (PG&amp;E — no gas), Garbage (SSF Scavenger), Internet (Xfinity):</strong><br />Early Aug – Nov 12: Hank &amp; Jenn <strong>50% / 50%</strong> · From Nov 13 onward: <strong>Jenn 100%</strong>.',
+        '<strong>Water (Cal Water — shared master meter with ADU):</strong><br />Before ADU lease (08/14–09/01): Hank <strong>50%</strong> / Jenn <strong>50%</strong> · 09/02–11/12: Hank <strong>1/4</strong>, Jenn <strong>1/4</strong>, ADU <strong>1/2</strong> · From 11/13: Jenn <strong>1/2</strong>, ADU <strong>1/2</strong>.',
+      ],
+      tabs: { all: 'All Bills', jenn: 'Jenn Only', adu: 'ADU Water Only' },
+      summaryTitle: 'Summary by Category',
+      summaryHint: 'Exact penny reconciliation across all rows and columns',
+      summaryCols: ['Category', 'Account / Provider', 'Total', 'Hank', 'Jenn', 'ADU'],
+      summaryFoot: 'Total (Reconciled)',
+      summaryFootAdu: 'ADU Water Total',
+      detailTitle: 'Itemized Bill Breakdown',
+      detailHint: 'PG&E uses official statement charges — overpayments & non-731 addresses excluded',
+      detailCols: ['Bill / Service Period', 'Split Rule', 'Amount', 'Hank', 'Jenn', 'ADU', 'Source / Details'],
+      subtotal: 'Subtotal',
+      detailFoot: 'Grand Total (Paid by Hank)',
+      detailFootAdu: 'ADU Water Grand Total',
+      reconciledLabel: 'Check: H + J + A = ',
+      excludedTitle: 'Excluded Non-731 & Overpayment Items',
+      excludedHint: 'Not included in this split',
+      excluded: [
+        { title: 'PG&E 09/01 Statement', amt: '$120.60', desc: 'Billed for Hank’s <strong>Previous Residence</strong> (07/29–08/24, incl. -$36.18 Climate Credit) — not 731 Grand Ave.' },
+        { title: 'PG&E 12/08 Statement — New Residence Portion', amt: '$15.90', desc: 'Statement total was $104.51; excluded $15.90 for Hank’s <strong>New Residence</strong> (11/26–12/01). Only 731 Grand Ave ($88.61) is counted.' },
+        { title: 'PG&E Overpayments on Account', amt: '$3,277.79', desc: '08/11 $1,499.99 + 08/12 $1,480.00 + 11/22 $297.80 (account currently holds a -$2,499.80 credit balance). Split uses actual statement charges only.' },
+        { title: 'Unrelated Items', amt: '$0.00', desc: 'Sonic Fiber service was canceled on 11/19 with $0.00 final balance; unrelated apartment fee mistakenly labeled Internet was excluded.' },
+      ],
+      notesTitle: 'Notes',
+      notesHint: '2 items to keep in mind',
+      notes: [
+        {
+          title: '1. PG&E Early Aug – 09/21 Gap',
+          tag: 'FYI',
+          desc: 'Verified on PG&E account ****7896-1: 09/01 statement (Previous Residence, closed 08/24) ended at -$2,618.47 and 10/21 statement opened at the exact same -$2,618.47 with <strong>$0.00 billed in between</strong>. 731 Grand Ave started billing on <strong>09/22/2026</strong>. Please confirm if Aug–Sep 21 electricity was paid under another account.',
+        },
+        {
+          title: '2. Xfinity After Dec 13',
+          tag: 'Check Before Jan',
+          desc: 'The latest billed &amp; paid cycle (~11/14–12/13, $51.49 paid 12/10) is already included above under Jenn. No newer charge has posted through 12/29 — please confirm cancellation or transfer before the January billing cycle.',
+        },
+      ],
+      footer: 'Prepared: Dec 29, 2026 · Sources: Official PG&E Statement PDFs, Utility Invoices &amp; Autopay Records, 731A Lease §7',
+      copyLines: () => [
+        '731 Grand Ave Utility Bill Split (Aug–Dec 2026 · Hank moved out 11/13)',
+        `Total Bills: ${fmt(GRAND.total)}`,
+        `• Jenn owes Hank: ${fmt(GRAND.jenn)}`,
+        `  - PG&E Electricity: ${fmt(24459)} (Total ${fmt(40057)})`,
+        `  - Cal Water: ${fmt(5665)} (Total ${fmt(17670)})`,
+        `  - SSF Scavenger Garbage: ${fmt(13955)} (Total ${fmt(20597)})`,
+        `  - Xfinity Internet: ${fmt(17873)} (Total ${fmt(30596)})`,
+        `• ADU Tenant owes Hank: ${fmt(GRAND.adu)} (50% of Cal Water Bills 2–4)`,
+        `• Hank's share: ${fmt(GRAND.hank)}`,
+        'Note: Excludes Previous Residence, New Residence & PG&E overpayments.',
+      ].join('\n'),
+    },
+    zh: {
+      htmlLang: 'zh-CN',
+      docTitle: '731 Grand Ave 水电网垃圾账单分摊明细 (2026年8月–12月)',
+      pageTitle: '731 Grand Ave 水电网垃圾账单分摊明细',
+      pageSubtitle: 'South San Francisco, CA 94080（ADU: 731A Grand Ave） · 全部账单均由 <strong>Hank</strong> 垫付',
+      badges: [
+        '入住：<strong>2026年8月初</strong>',
+        'Hank 搬出：<strong>2026-11-13</strong>（共摊至 11/12）',
+        'ADU 起租：<strong>2026-09-05</strong>',
+        '统计截止：<strong>2026-12-29</strong>',
+      ],
+      btnCopy: '复制汇总文本',
+      btnPrint: '打印 / 导出 PDF',
+      btnLang: 'English',
+      copied: '汇总文本已复制到剪贴板',
+      kpis: [
+        { cls: 'jenn', label: 'Jenn 应付 Hank', val: fmt(GRAND.jenn), meta: '共摊期 + 11/13 后主屋全部账单' },
+        { cls: 'adu', label: 'ADU 房客应付 Hank', val: fmt(GRAND.adu), meta: 'Cal Water 第2–4期总水表 50%' },
+        { cls: 'hank', label: 'Hank 自付部分', val: fmt(GRAND.hank), meta: '仅承担入住至 11/12 期间份额' },
+        { cls: '', label: '731 账单总额', val: fmt(GRAND.total), meta: '校验：H + J + A = $1,089.20' },
+      ],
+      rules: [
+        '<strong>电费（PG&amp;E，无燃气）、垃圾（SSF Scavenger）、网费（Xfinity）：</strong><br />8月初 – 11/12：Hank 与 Jenn <strong>五五开（50% / 50%）</strong> · 11/13 起：全部归 <strong>Jenn（100%）</strong>。',
+        '<strong>水费（Cal Water，与 ADU 共用总水表）：</strong><br />ADU 起租前（08/14–09/01）：Hank 与 Jenn <strong>50% / 50%</strong> · 09/02–11/12：Hank <strong>1/4</strong>、Jenn <strong>1/4</strong>、ADU <strong>1/2</strong> · 11/13 起：Jenn <strong>1/2</strong>、ADU <strong>1/2</strong>。',
+      ],
+      tabs: { all: '全部账单', jenn: '仅看 Jenn 明细', adu: '仅看 ADU 水费' },
+      summaryTitle: '分类汇总表',
+      summaryHint: '所有行与列均已按分平账',
+      summaryCols: ['费用类别', '账号 / 服务商', '账单总额', 'Hank 自付', 'Jenn 应付', 'ADU 应付'],
+      summaryFoot: '合计（已平账）',
+      summaryFootAdu: 'ADU 水费合计',
+      detailTitle: '逐笔账单明细',
+      detailHint: 'PG&E 以官方 PDF 账单实际发生额为准，已剔除溢缴款及其他地址费用',
+      detailCols: ['账单 / 账期', '分摊规则', '金额', 'Hank', 'Jenn', 'ADU', '来源 / 说明'],
+      subtotal: '小计',
+      detailFoot: '总计（Hank 垫付）',
+      detailFootAdu: 'ADU 水费总计',
+      reconciledLabel: '校验：H + J + A = ',
+      excludedTitle: '已剔除的非 731 / 溢缴项目',
+      excludedHint: '均不计入本次分摊',
+      excluded: [
+        { title: 'PG&E 09/01 账单', amt: '$120.60', desc: '对应 Hank <strong>旧址</strong>（账期 07/29–08/24，已含 -$36.18 Climate Credit），非 731 Grand Ave。' },
+        { title: 'PG&E 12/08 账单中的新公寓部分', amt: '$15.90', desc: '账单总额 $104.51，已剔除 Hank <strong>新公寓</strong>（11/26–12/01）的 $15.90，仅计入 731 Grand Ave 的 $88.61。' },
+        { title: 'PG&E 账户溢缴充值', amt: '$3,277.79', desc: '08/11 $1,499.99 + 08/12 $1,480.00 + 11/22 $297.80（账户当前余额 -$2,499.80），分摊仅按实际账单计算。' },
+        { title: '其他无关记录', amt: '$0.00', desc: 'Sonic 光纤已于 11/19 取消（结算 $0.00）；误标为网费的公寓杂费已剔除。' },
+      ],
+      notesTitle: '备注',
+      notesHint: '仅需留意以下 2 项',
+      notes: [
+        {
+          title: '1. PG&E 8月初 – 09/21 空窗期',
+          tag: '已核实',
+          desc: '已核对 PG&E 账号 ****7896-1：09/01 账单（旧址，08/24 关户）结余 -$2,618.47，10/21 账单期初结余完全一致（-$2,618.47，<strong>期间无任何新账单</strong>），731 Grand Ave 从 <strong>09/22/2026</strong> 起开始计费。请确认 8月初–09/21 是否由其他账户支付。',
+        },
+        {
+          title: '2. Xfinity 12/13 之后网费',
+          tag: '留意下期',
+          desc: '最近一期（~11/14–12/13，12/10 扣款 $51.49）已作为第4期计入 Jenn 应付；截至 12/29 暂无新一笔扣款。建议确认是否已取消或过户，避免 1 月续扣。',
+        },
+      ],
+      footer: '生成日期：2026-12-29 · 数据来源：PG&E 官网 PDF 账单、账单发票与自动扣款记录、731A 租约第7条',
+      copyLines: () => [
+        '731 Grand Ave 水电网垃圾账单汇总（2026年8月–12月，Hank 11/13 搬出）',
+        `账单总额：${fmt(GRAND.total)}`,
+        `• Jenn 应付 Hank：${fmt(GRAND.jenn)}`,
+        `  - PG&E 电费：${fmt(24459)}（总 ${fmt(40057)}）`,
+        `  - Cal Water 水费：${fmt(5665)}（总 ${fmt(17670)}）`,
+        `  - SSF Scavenger 垃圾：${fmt(13955)}（总 ${fmt(20597)}）`,
+        `  - Xfinity 网费：${fmt(17873)}（总 ${fmt(30596)}）`,
+        `• ADU 房客应付 Hank：${fmt(GRAND.adu)}（Cal Water 第2–4期总水表 50%）`,
+        `• Hank 自付：${fmt(GRAND.hank)}`,
+        '备注：已剔除旧址、新公寓及 PG&E 溢缴款。',
+      ].join('\n'),
+    },
+  };
+
+  function render() {
+    const t = I18N[state.lang];
+    const l = state.lang;
+
+    document.documentElement.lang = t.htmlLang;
+    document.title = t.docTitle;
+    document.body.classList.remove('view-jenn', 'view-adu');
+    if (state.view === 'jenn') document.body.classList.add('view-jenn');
+    if (state.view === 'adu') document.body.classList.add('view-adu');
+
+    // Header
+    document.getElementById('pageTitle').textContent = t.pageTitle;
+    document.getElementById('pageSubtitle').innerHTML = t.pageSubtitle;
+    document.getElementById('headerBadges').innerHTML = t.badges.map(b => `<span class="badge">${b}</span>`).join('');
+    document.getElementById('btnCopy').textContent = t.btnCopy;
+    document.getElementById('btnPrint').textContent = t.btnPrint;
+    document.getElementById('btnLang').textContent = t.btnLang;
+
+    // KPIs
+    document.getElementById('kpiGrid').innerHTML = t.kpis.map(k => `
+      <div class="kpi ${k.cls}">
+        <div class="kpi-label">${k.label}</div>
+        <div class="kpi-value num">${k.val}</div>
+        <div class="kpi-meta">${k.meta}</div>
+      </div>
+    `).join('');
+
+    // Rules
+    document.getElementById('rulesBox').innerHTML = t.rules.map(r => `<div>${r}</div>`).join('');
+
+    // Tabs
+    document.querySelectorAll('#viewTabs .tab').forEach(btn => {
+      btn.textContent = t.tabs[btn.dataset.view];
+      btn.classList.toggle('active', btn.dataset.view === state.view);
+    });
+
+    const water = GROUPS.find(g => g.isWater);
+    const footTotals = state.view === 'adu'
+      ? [water.total, water.sub[0], water.sub[1], water.sub[2]]
+      : [GRAND.total, GRAND.hank, GRAND.jenn, GRAND.adu];
+
+    // Summary Table
+    document.getElementById('summaryTitle').textContent = t.summaryTitle;
+    document.getElementById('summaryHint').textContent = t.summaryHint;
+    document.getElementById('summaryHead').innerHTML = `
+      <tr>
+        <th>${t.summaryCols[0]}</th>
+        <th>${t.summaryCols[1]}</th>
+        <th class="right">${t.summaryCols[2]}</th>
+        <th class="right only-hank-col">${t.summaryCols[3]}</th>
+        <th class="right only-jenn-col">${t.summaryCols[4]}</th>
+        <th class="right only-adu-col">${t.summaryCols[5]}</th>
+      </tr>
+    `;
+    document.getElementById('summaryBody').innerHTML = GROUPS.map(g => `
+      <tr class="${g.isWater ? '' : 'non-water'}">
+        <td><strong>${g.icon} ${g.name[l]}</strong></td>
+        <td style="color:var(--text-subtle);font-size:12.5px;">${g.account[l]}</td>
+        <td class="right num" style="font-weight:600;">${fmt(g.total)}</td>
+        <td class="right num only-hank-col">${fmtMaybeZero(g.sub[0], 'col-hank')}</td>
+        <td class="right num only-jenn-col">${fmtMaybeZero(g.sub[1], 'col-jenn')}</td>
+        <td class="right num only-adu-col">${fmtMaybeZero(g.sub[2], 'col-adu')}</td>
+      </tr>
+    `).join('');
+    document.getElementById('summaryFoot').innerHTML = `
+      <tr>
+        <td colspan="2">${state.view === 'adu' ? t.summaryFootAdu : t.summaryFoot}</td>
+        <td class="right num">${fmt(footTotals[0])}</td>
+        <td class="right num only-hank-col">${fmt(footTotals[1])}</td>
+        <td class="right num only-jenn-col col-jenn">${fmt(footTotals[2])}</td>
+        <td class="right num only-adu-col col-adu">${fmt(footTotals[3])}</td>
+      </tr>
+    `;
+
+    // Detailed Table
+    document.getElementById('detailTitle').textContent = t.detailTitle;
+    document.getElementById('detailHint').textContent = t.detailHint;
+    document.getElementById('detailHead').innerHTML = `
+      <tr>
+        <th>${t.detailCols[0]}</th>
+        <th>${t.detailCols[1]}</th>
+        <th class="right">${t.detailCols[2]}</th>
+        <th class="right only-hank-col">${t.detailCols[3]}</th>
+        <th class="right only-jenn-col">${t.detailCols[4]}</th>
+        <th class="right only-adu-col">${t.detailCols[5]}</th>
+        <th>${t.detailCols[6]}</th>
+      </tr>
+    `;
+    document.getElementById('detailBody').innerHTML = GROUPS.map(g => {
+      const cls = g.isWater ? '' : 'non-water';
+      const headerRow = `
+        <tr class="group-row ${cls}">
+          <td colspan="7">${g.icon} ${g.name[l]}<span class="group-meta">${g.note[l]}</span></td>
+        </tr>
+      `;
+      const itemRows = g.items.map(it => `
+        <tr class="${cls}">
+          <td>
+            <div class="bill-title">${it.title[l]}</div>
+            <div class="bill-sub">${it.period[l]}</div>
+          </td>
+          <td><span class="pill ${it.tagCls}">${it.tag[l]}</span></td>
+          <td class="right num" style="font-weight:600;">${fmt(it.amount)}</td>
+          <td class="right num only-hank-col">${fmtMaybeZero(it.cents[0], 'col-hank')}</td>
+          <td class="right num only-jenn-col">${fmtMaybeZero(it.cents[1], 'col-jenn')}</td>
+          <td class="right num only-adu-col">${fmtMaybeZero(it.cents[2], 'col-adu')}</td>
+          <td class="formula-note">
+            <span class="pill ${it.sourceCls}">${it.source[l]}</span>
+            <div style="margin-top:3px;">${it.detail[l]}</div>
+          </td>
+        </tr>
+      `).join('');
+      const subRow = `
+        <tr class="subtotal-row ${cls}">
+          <td colspan="2">${g.name[l]} ${t.subtotal}</td>
+          <td class="right num">${fmt(g.total)}</td>
+          <td class="right num only-hank-col">${fmtMaybeZero(g.sub[0], 'col-hank')}</td>
+          <td class="right num only-jenn-col">${fmtMaybeZero(g.sub[1], 'col-jenn')}</td>
+          <td class="right num only-adu-col">${fmtMaybeZero(g.sub[2], 'col-adu')}</td>
+          <td></td>
+        </tr>
+      `;
+      return headerRow + itemRows + subRow;
+    }).join('');
+    document.getElementById('detailFoot').innerHTML = `
+      <tr>
+        <td colspan="2">${state.view === 'adu' ? t.detailFootAdu : t.detailFoot}</td>
+        <td class="right num">${fmt(footTotals[0])}</td>
+        <td class="right num only-hank-col">${fmt(footTotals[1])}</td>
+        <td class="right num only-jenn-col col-jenn">${fmt(footTotals[2])}</td>
+        <td class="right num only-adu-col col-adu">${fmt(footTotals[3])}</td>
+        <td style="font-weight:400;font-size:12px;color:var(--text-subtle);">${t.reconciledLabel}${fmt(footTotals[1] + footTotals[2] + footTotals[3])}</td>
+      </tr>
+    `;
+
+    // Excluded & Notes
+    document.getElementById('excludedTitle').textContent = t.excludedTitle;
+    document.getElementById('excludedHint').textContent = t.excludedHint;
+    document.getElementById('excludedList').innerHTML = t.excluded.map(item => `
+      <li>
+        <div class="li-title"><span>${item.title}</span><span class="num">${item.amt}</span></div>
+        <div class="li-desc">${item.desc}</div>
+      </li>
+    `).join('');
+
+    document.getElementById('notesTitle').textContent = t.notesTitle;
+    document.getElementById('notesHint').textContent = t.notesHint;
+    document.getElementById('notesList').innerHTML = t.notes.map(item => `
+      <li>
+        <div class="li-title"><span>${item.title}</span><span>${item.tag}</span></div>
+        <div class="li-desc">${item.desc}</div>
+      </li>
+    `).join('');
+
+    document.getElementById('footerText').innerHTML = t.footer;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  document.querySelectorAll('#viewTabs .tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.view = btn.dataset.view;
+      render();
+    });
+  });
+
+  document.getElementById('btnLang').addEventListener('click', () => {
+    state.lang = state.lang === 'en' ? 'zh' : 'en';
+    render();
+  });
+
+  document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+  document.getElementById('btnCopy').addEventListener('click', async () => {
+    const text = I18N[state.lang].copyLines();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    showToast(I18N[state.lang].copied);
+  });
+
+  render();
+</script>
+</body>
+</html>
